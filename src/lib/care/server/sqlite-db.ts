@@ -551,11 +551,15 @@ export function getCareSqliteDb(): SqliteDatabaseSync {
     return dbInstance;
   }
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { DatabaseSync } = require("node:sqlite") as {
+  const getBuiltin = (process as unknown as { getBuiltinModule?: (name: string) => unknown })
+    .getBuiltinModule;
+  const sqliteMod = (getBuiltin ? getBuiltin("node:sqlite") : null) as {
     DatabaseSync: new (path: string) => SqliteDatabaseSync;
-  };
-  const db = new DatabaseSync(dbPath);
+  } | null;
+  if (!sqliteMod?.DatabaseSync) {
+    throw new Error("Node.js built-in sqlite module is unavailable (requires Node.js 22.5+).");
+  }
+  const db = new sqliteMod.DatabaseSync(dbPath);
   createSchema(db);
   seedIfEmpty(db);
   dbInstance = db;

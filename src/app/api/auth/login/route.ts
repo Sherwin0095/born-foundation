@@ -54,7 +54,8 @@ export async function POST(request: Request) {
     const response = NextResponse.json({ user }, { status: 200 });
     attachCareSessionCookie(response, user);
     return response;
-  } catch {
+  } catch (err) {
+    console.error("[BORN CARE Login Error]", err instanceof Error ? err.message : String(err));
     return NextResponse.json({ error: "Unable to process sign-in request." }, { status: 400 });
   }
 }
