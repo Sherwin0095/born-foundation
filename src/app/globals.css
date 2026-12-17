@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-green: #285746;
+  --color-forest-green-deep: #1F493B;
+  --color-forest-green-light: #35725c;
+  --color-forest-green-dark: #16362b;
+  --color-warm-ivory: #FAF8F2;
+  --color-soft-sage: #DCE8DD;
+  --color-soft-sage-light: #eef4ef;
+  --color-soft-sage-dark: #c0d5c3;
+  --color-muted-terracotta: #BD785B;
+  --color-muted-terracotta-light: #cb8d73;
+  --color-muted-terracotta-dark: #9e583c;
+  --color-warm-gold: #C6A565;
+  --color-warm-gold-light: #E5CD96;
+  --color-warm-gold-dark: #8C6D32;
+  --color-main-text: #26342D;
+  --color-secondary-text: #596760;
+  --color-border: #E2E6E1;
+  --color-border-dark: #c8cec7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F6F8F6;
+
+  --font-heading: "Georgia", "Cambria", "Times New Roman", Times, serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-main-text);
+    background-color: var(--color-warm-ivory);
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+    color: inherit;
+    letter-spacing: -0.015em;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-forest-green);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.bg-forest-green *:focus-visible,
+.bg-forest-green-deep *:focus-visible,
+.bg-forest-green-dark *:focus-visible {
+  outline-color: var(--color-warm-gold-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

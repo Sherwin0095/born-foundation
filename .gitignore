@@ -1,0 +1,33 @@
+# Dependencies & Build Outputs
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Secrets (never commit real secrets; keep .env.example only)
+.env
+.env.*
+!.env.example
+
+# Private Storage, Local Databases, Backups & Photos
+.private/
+*.sqlite
+*.sqlite-*
+*.db
+*.bak
+*.dump
+*.sql.gz
+*.zip
+
+# Private Media, Reference Videos & Temporary Files
+*.mp4
+*.mov
+*.mkv
+playwright-report/
+test-results/
+blobs/
+logs/
+tmp/
