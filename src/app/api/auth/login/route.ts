@@ -3,6 +3,7 @@ import { z } from "zod";
 import { checkRateLimit, getClientIp, isSameOriginOrLocal, maskEmail } from "@/lib/care/security";
 import { attachCareSessionCookie, authenticateCareUser } from "@/lib/care/server/auth";
 import { recordCareAuditEvent } from "@/lib/care/server/audit";
+import { resolveCareDriver } from "@/lib/care/supabase/config";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid staff email address."),
@@ -20,6 +21,18 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "Too many sign-in attempts. Wait one minute before trying again." },
       { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+    );
+  }
+
+  try {
+    resolveCareDriver();
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          "BORN CARE database is not configured in this deployment. Add NEXT_PUBLIC_CARE_SUPABASE_URL, NEXT_PUBLIC_CARE_SUPABASE_ANON_KEY, CARE_SUPABASE_SERVICE_ROLE_KEY, and NEXT_PUBLIC_CARE_OFFLINE_MODE=false in Vercel environment variables.",
+      },
+      { status: 503 }
     );
   }
 

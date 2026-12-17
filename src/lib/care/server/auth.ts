@@ -39,9 +39,13 @@ function getSessionSecret(): string {
     }
   }
 
-  fs.mkdirSync(path.dirname(secretPath), { recursive: true });
   const fresh = crypto.randomBytes(32).toString("hex");
-  fs.writeFileSync(secretPath, fresh, { encoding: "utf-8", mode: 0o600 });
+  try {
+    fs.mkdirSync(path.dirname(secretPath), { recursive: true });
+    fs.writeFileSync(secretPath, fresh, { encoding: "utf-8", mode: 0o600 });
+  } catch {
+    // Serverless read-only filesystems (e.g. Vercel) cannot write to process.cwd()/.private
+  }
   cachedSecret = fresh;
   return fresh;
 }
@@ -345,6 +349,9 @@ export async function requireCareApiSession(
 }
 
 export function attachCareSessionCookie(response: NextResponse, user: CareStaffUser): void {
+  if (resolveCareDriver() === "supabase") {
+    return;
+  }
   const token = createCareSessionToken(user);
   response.cookies.set(CARE_SESSION_COOKIE, token, {
     httpOnly: true,
